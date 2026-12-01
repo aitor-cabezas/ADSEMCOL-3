@@ -7,7 +7,7 @@
 # Editable options:
 #SBATCH --job-name=LP1
 #SBATCH --partition=cn2
-#SBATCH --array=1-4%4
+#SBATCH --array=1-10%4
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=20G
 

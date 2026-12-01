@@ -226,8 +226,7 @@ function SmoothVortex(hp::Float64, FesOrder::Int; tfv::Array{Float64,1}=[10.0],
     function SaveSol()
         
         ct_SaveRes      += 1 
-        if SaveRes && ( solver.t-t_lastRes>=Deltat_SaveRes || 
-                        ct_SaveRes==Nt_SaveRes || solver.t==tfv[length(tfv)] || solver.t==0.0 )
+        if SaveRes && (solver.t==0.0 || solver.t==tfv[length(tfv)])
             save("$(ResUbi)LIRKHyp_SC$(SC)_$(nb_SaveRes).jld2", "StudyCase", "SmoothVortex",
                 "ConvFlag", ConvFlag, "solver", save(solver), 
                 "epsilon", epsilon, "nu", nu, "beta", beta, "kappa_rho_cv", kappa_rho_cv,

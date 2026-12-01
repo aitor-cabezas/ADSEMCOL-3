@@ -38,7 +38,7 @@ try
             TolT            = parse(Float64, ARGS[7])
             LSType          = ARGS[8]
             SC              = parse(Int, ARGS[9])
-            SmoothVortex(hp0, FesOrder, SpaceAdapt=SpaceAdapt, TolS=TolS, TimeAdapt=TimeAdapt, TolT=TolT, LSType=LSType ,SC=SC)
+            SmoothVortex(hp0, FesOrder, SpaceAdapt=SpaceAdapt, TolS=TolS, TimeAdapt=TimeAdapt, TolT=TolT, LSType=LSType ,SC=SC, SaveRes=true)
             
     else
         error("Undefined problem $(ProblemName)")

@@ -28,6 +28,17 @@ try
             RThatI=beta, RThatB=beta, ML=ML, epsilon=epsilon, 
             Lx=Lx, 
             SaveRes=true, Deltat_SaveRes=tf/30, SC=SC)
+
+        elseif ProblemName=="SmoothVortex"
+            hp0             = parse(Float64, ARGS[2])
+            FesOrder        = parse(Int64, ARGS[3])
+            SpaceAdapt      = parse(Bool, ARGS[4])
+            TolS            = parse(Float64, ARGS[5])
+            TimeAdapt       = parse(Bool, ARGS[6])
+            TolT            = parse(Float64, ARGS[7])
+            LSType          = ARGS[8]
+            SC              = parse(Int, ARGS[9])
+            SmoothVortex(hp0=hp0, FesOrder=FesOrder, SpaceAdapt=SpaceAdapt, TolS=TolS, TimeAdapt=TimeAdapt, TolT=TolT, LSType=LSType ,SC=SC)
             
     else
         error("Undefined problem $(ProblemName)")

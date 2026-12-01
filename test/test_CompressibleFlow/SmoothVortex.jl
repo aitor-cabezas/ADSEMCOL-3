@@ -1,6 +1,6 @@
 include("test_CompressibleFlow.jl")
 
-function SmoothVortex(hp::Float64, FesOrder::Int, tfv::Array{Float64,1};
+function SmoothVortex(hp::Float64, FesOrder::Int; tfv::Array{Float64,1}=[10.0],
     RKMethod::String="Ascher3", 
     epsilon::Float64=0.0, nu::Float64=0e-6, beta::Float64=0.0, kappa_rho_cv::Float64=0e-6,
     PlotVars::Vector{String}=String[], PlotCode::Vector{String}=fill("nodes", length(PlotVars)), 
@@ -9,7 +9,7 @@ function SmoothVortex(hp::Float64, FesOrder::Int, tfv::Array{Float64,1};
     SC::Int=0, CSS::Float64=0.1, CDC::Float64=5.0, CFLa::Float64=1.0, Deltat0::Float64=1e-3,
     AMA_MaxIter::Int=200, TolS::Float64=1e-3, TolT::Float64=1e-3, 
     AMA_SizeOrder::Int=FesOrder, AMA_AnisoOrder::Int=2, AMA_ProjN::Int=1, AMA_ProjOrder::Int=0,
-    SpaceAdapt::Bool=true, TimeAdapt::Bool=true,
+    SpaceAdapt::Bool=true, TimeAdapt::Bool=true, LSType::String="ILU0",
     SaveRes::Bool=false, Nt_SaveRes::Int=typemax(Int), Deltat_SaveRes::Float64=0.01)
 
     #---------------------------------------------------------------------
@@ -100,7 +100,7 @@ function SmoothVortex(hp::Float64, FesOrder::Int, tfv::Array{Float64,1};
     solver.TimeAdapt        = TimeAdapt
 #     solver.LSType           = "BlockJacobi"
 #     solver.LSType           = "BlockJacobiKrylov"
-    solver.LSType           = "ILU0"
+    solver.LSType           = LSType
 #     solver.LSType           = "Dominant"
     solver.LS_iters_target  = typemax(Int)
     solver.LS_iters_max     = 400
@@ -287,6 +287,6 @@ function SmoothVortex(hp::Float64, FesOrder::Int, tfv::Array{Float64,1};
 #             "errL2L2", errL2L2, "etaL2L2", etaL2L2 )
 #     end
     
-    return solver
+    return
     
 end
